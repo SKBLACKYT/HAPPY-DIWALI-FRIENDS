@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Camera Share</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+
+<body>
+  <h2>Camera Share</h2>
+  <p>Camera share செய்ய கீழே உள்ள button-ஐ tap செய்யுங்கள்.</p>
+
+  <button onclick="startCamera()">Start Camera</button>
+
+  <br><br>
+
+  <video id="video" autoplay playsinline controls></video>
+
+  <script>
+    async function startCamera() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: true,
+          audio: false
+        });
+
+        document.getElementById("video").srcObject = stream;
+      } catch (error) {
+        alert("Camera permission was not granted.");
+      }
+    }
+  </script>
+</body>
+</html>
